@@ -5,7 +5,7 @@ import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { TranslationCache } from 'main_renderer/ipc/translate/cache'
 import type { TranslateFetch } from 'main_renderer/ipc/translate/engine'
-import { isLocalServer, parseOllamaRegistryEnv } from 'main_renderer/ipc/translate/ollamaLauncher'
+import { hiddenServeArgs, isLocalServer, parseOllamaRegistryEnv } from 'main_renderer/ipc/translate/ollamaLauncher'
 import { createTranslateService, type LocalLauncher } from 'main_renderer/ipc/translate/service'
 
 const encoder = new TextEncoder()
@@ -105,6 +105,12 @@ describe('local engine launcher', () => {
       OLLAMA_MODELS: 'D:\\ollama\\models',
       OLLAMA_KEEP_ALIVE: '30m'
     })
+  })
+
+  it('starts the Windows server in a hidden console, quoting a path with spaces', () => {
+    expect(hiddenServeArgs('C:\\Program Files\\Ollama\\ollama.exe')).toEqual([
+      '/d', '/s', '/c', '"start "" /b "C:\\Program Files\\Ollama\\ollama.exe" serve"'
+    ])
   })
 
   it('only launches servers on this computer', () => {

@@ -80,16 +80,33 @@ const currentOllamaEnv = async(): Promise<Record<string, string>> => {
 }
 
 /**
- * Starts `ollama serve` detached from MarkText, so it keeps serving other
- * apps after MarkText quits. Resolves false when Ollama is not installed or
- * the process could not be spawned.
+ * `cmd.exe` arguments that start `ollama serve` inside cmd's hidden console.
+ *
+ * Windows only. A detached Node child gets no console, so Ollama's runner
+ * processes (GPU probing, every model load) would each open a visible console
+ * window. cmd started with windowsHide owns a hidden console; `start /b` runs
+ * the server in it and returns, and the runners inherit it. The server still
+ * outlives MarkText: libuv's job object lets grandchildren break away silently.
+ */
+export const hiddenServeArgs = (executable: string): string[] => ['/d', '/s', '/c', `"start "" /b "${executable}" serve"`]
+
+/**
+ * Starts `ollama serve` so it keeps serving other apps after MarkText quits.
+ * Resolves false when Ollama is not installed or could not be started.
  */
 export const spawnOllamaServe = async(): Promise<boolean> => {
   const executable = findOllamaExecutable()
   if (!executable) return false
   const env = { ...process.env, ...(await currentOllamaEnv()) }
   return new Promise<boolean>((resolve) => {
-    const child = spawn(executable, ['serve'], { detached: true, stdio: 'ignore', windowsHide: true, env })
+    const child = process.platform === 'win32'
+      ? spawn('cmd.exe', hiddenServeArgs(executable), {
+        stdio: 'ignore',
+        windowsHide: true,
+        windowsVerbatimArguments: true,
+        env
+      })
+      : spawn(executable, ['serve'], { detached: true, stdio: 'ignore', env })
     child.once('error', () => resolve(false))
     child.once('spawn', () => {
       child.unref()

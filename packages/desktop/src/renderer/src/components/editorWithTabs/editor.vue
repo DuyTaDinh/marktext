@@ -75,6 +75,7 @@
 
 <script setup lang="ts">
 import { registerRenderedViewState, documentViewChanged } from '@/services/documentViewState'
+import { registerRenderedTranslateView } from '@/util/translateEditorViews'
 
 import {
   computed,
@@ -239,6 +240,7 @@ const typewriter = computed(() => typewriterPreference.value && !currentFile.val
 const focus = computed(() => focusPreference.value && !currentFile.value?.readOnly)
 let loadingContent = false
 let releaseViewState: (() => void) | undefined
+let releaseTranslateView: (() => void) | undefined
 let renderedDocumentId: string | null = null
 let renderedMarkdown = ''
 const readingSelectionChanged = () => {
@@ -393,6 +395,7 @@ const adaptSelectionChange = ({ selection }: ISelectionChangePayload) => {
 
 // Native drag notifications are coalesced by the engine to one per frame.
 const setSelectionWordCountFromText = (selectedText: string) => {
+  editorStore.SET_SELECTED_TEXT(selectedText)
   const hasSelection = selectedText.trim().length > 0
   if (!hasSelection && editorStore.selectionWordCount == null) return
 
@@ -1878,6 +1881,7 @@ onMounted(() => {
   renderedDocumentId = currentFile.value?.id ?? null
   renderedMarkdown = currentFile.value?.markdown ?? ''
   releaseViewState = registerRenderedViewState({ documentId: () => renderedDocumentId, markdown: () => renderedMarkdown, view: { engine: muya, container, refreshToc: () => editorStore.UPDATE_TOC(muya.getTOC()) } })
+  releaseTranslateView = registerRenderedTranslateView({ container })
   muya.on('selection-change', documentViewChanged)
 
   bus.on('language-changed', handleLanguageChanged)
@@ -2062,6 +2066,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   releaseViewState?.()
+  releaseTranslateView?.()
   registerDocumentView(null)
   document.removeEventListener('selectionchange', readingSelectionChanged)
   bus.off('file-loaded', setMarkdownToEditor)
@@ -2101,6 +2106,7 @@ onBeforeUnmount(() => {
   bus.off('language-changed', handleLanguageChanged)
 
   editorStore.SET_SELECTION_WORD_COUNT(null)
+  editorStore.SET_SELECTED_TEXT('')
 
   // Remove the manual scroll listener; engine `on(...)` listeners are torn down
   // by `destroy()` → `eventCenter.unsubscribeAll()`.

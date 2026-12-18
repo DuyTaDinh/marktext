@@ -125,7 +125,8 @@
       "toggleTableOfContents": "목차 표시",
       "reloadImages": "이미지 새로고침",
       "showDeveloperTools": "개발자 도구 보기",
-      "reloadWindow": "창 새로고침"
+      "reloadWindow": "창 새로고침",
+      "toggleTranslationPanel": "Translation Panel"
     },
     "format": {
       "format": "서식",
@@ -418,7 +419,8 @@
       "files": "파일 및 저장",
       "markdown": "Markdown",
       "images": "이미지 및 내보내기",
-      "keybindings": "키보드 단축키"
+      "keybindings": "키보드 단축키",
+      "translation": "Translation"
     },
     "general": {
       "title": "일반",
@@ -769,6 +771,20 @@
       "checking": "확인 중…",
       "recheck": "다시 확인",
       "failed": "감지에 실패했습니다. 다시 확인하세요."
+    },
+    "translation": {
+      "title": "Translation panel",
+      "localEngine": "Local engine",
+      "engine": "Translation engine",
+      "googleNote": "Google sends the text you translate to Google's servers.",
+      "defaultMode": "Default mode",
+      "localEndpoint": "Local server URL",
+      "localModel": "Local model name",
+      "concurrency": "Parallel requests",
+      "concurrencyNote": "How many paragraphs are sent to the local server at once.",
+      "prefetch": "Translate in the background",
+      "prefetchNote": "In follow mode, keep translating the rest of the document while you read.",
+      "setupHelp": "Local setup: install Ollama, then run `ollama create hy-mt3-en-vi -f Modelfile`. Any OpenAI-compatible server (llama-server, LM Studio) works too. The Google engine sends text to Google's servers."
     }
   },
   "about": {
@@ -894,7 +910,8 @@
       "reloadImages": "이미지 새로고침",
       "textDirection": "텍스트 방향",
       "actualSize": "실제 크기",
-      "devToggleDeveloperTools": "개발자 도구 전환"
+      "devToggleDeveloperTools": "개발자 도구 전환",
+      "toggleTranslatePanel": "Toggle Translation Panel"
     },
     "tabs": {
       "cycleForward": "앞으로 순환",
@@ -1044,5 +1061,39 @@
     "viewImage": "이미지 보기",
     "copyLink": "링크 주소 복사",
     "resumed": "편집 모드가 켜졌습니다. 자동 저장이 재개되었습니다."
+  },
+  "translatePanel": {
+    "title": "Translation",
+    "close": "Close translation panel",
+    "resize": "Resize translation panel",
+    "modeLabel": "Mode",
+    "modeSelection": "Selection",
+    "modeFollow": "Follow scroll",
+    "engineLabel": "Engine",
+    "engineLocal": "Local",
+    "engineGoogle": "Google",
+    "engineStatusReady": "Local engine ready ({model})",
+    "engineStatusOffline": "Local engine offline",
+    "sourceLanguage": "Source language",
+    "targetLanguage": "Target language",
+    "swapLanguages": "Swap languages",
+    "copy": "Copy translation",
+    "copied": "Copied",
+    "selectionHint": "Select text in the editor to translate it.",
+    "followHint": "Paragraphs in view are translated here as you scroll.",
+    "translating": "Translating…",
+    "fromSelection": "Translated from the selected text",
+    "truncated": "Only the first {max} characters were translated.",
+    "progress": "{done}/{total} paragraphs translated",
+    "pausePrefetch": "Pause background translation",
+    "resumePrefetch": "Resume background translation",
+    "useGoogleOnce": "Translate with Google this time",
+    "retry": "Retry",
+    "errorEngineUnavailable": "Cannot reach the local engine at {endpoint}.",
+    "errorModelMissing": "Model \"{model}\" is not installed on the local engine.",
+    "errorTimeout": "Translation timed out.",
+    "errorHttp": "Translation failed: {message}",
+    "errorParse": "Unexpected response from the translation engine.",
+    "errorTooLong": "Text is too long to translate (maximum {max} characters)."
   }
 }

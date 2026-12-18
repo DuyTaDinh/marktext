@@ -125,7 +125,8 @@
       "toggleTableOfContents": "İçindekileri göster",
       "reloadImages": "Görselleri Yeniden Yükle",
       "showDeveloperTools": "Geliştirici Araçlarını Göster",
-      "reloadWindow": "Pencereyi Yeniden Yükle"
+      "reloadWindow": "Pencereyi Yeniden Yükle",
+      "toggleTranslationPanel": "Translation Panel"
     },
     "format": {
       "format": "Biçim",
@@ -418,7 +419,8 @@
       "files": "Dosyalar ve kaydetme",
       "markdown": "Markdown",
       "images": "Görseller ve dışa aktarma",
-      "keybindings": "Klavye kısayolları"
+      "keybindings": "Klavye kısayolları",
+      "translation": "Translation"
     },
     "general": {
       "title": "Genel",
@@ -769,6 +771,20 @@
       "checking": "Denetleniyor…",
       "recheck": "Yeniden denetle",
       "failed": "Algılama başarısız. Yeniden denetleyin."
+    },
+    "translation": {
+      "title": "Translation panel",
+      "localEngine": "Local engine",
+      "engine": "Translation engine",
+      "googleNote": "Google sends the text you translate to Google's servers.",
+      "defaultMode": "Default mode",
+      "localEndpoint": "Local server URL",
+      "localModel": "Local model name",
+      "concurrency": "Parallel requests",
+      "concurrencyNote": "How many paragraphs are sent to the local server at once.",
+      "prefetch": "Translate in the background",
+      "prefetchNote": "In follow mode, keep translating the rest of the document while you read.",
+      "setupHelp": "Local setup: install Ollama, then run `ollama create hy-mt3-en-vi -f Modelfile`. Any OpenAI-compatible server (llama-server, LM Studio) works too. The Google engine sends text to Google's servers."
     }
   },
   "about": {
@@ -894,7 +910,8 @@
       "reloadImages": "Görselleri Yeniden Yükle",
       "textDirection": "Metin Yönü",
       "actualSize": "Gerçek Boyut",
-      "devToggleDeveloperTools": "Geliştirici Araçlarını Aç/Kapat"
+      "devToggleDeveloperTools": "Geliştirici Araçlarını Aç/Kapat",
+      "toggleTranslatePanel": "Toggle Translation Panel"
     },
     "tabs": {
       "cycleForward": "İleri Geç",
@@ -1044,5 +1061,39 @@
     "viewImage": "Görseli Görüntüle",
     "copyLink": "Bağlantı Adresini Kopyala",
     "resumed": "Düzenleme Modu açık. Otomatik kaydetme devam ediyor."
+  },
+  "translatePanel": {
+    "title": "Translation",
+    "close": "Close translation panel",
+    "resize": "Resize translation panel",
+    "modeLabel": "Mode",
+    "modeSelection": "Selection",
+    "modeFollow": "Follow scroll",
+    "engineLabel": "Engine",
+    "engineLocal": "Local",
+    "engineGoogle": "Google",
+    "engineStatusReady": "Local engine ready ({model})",
+    "engineStatusOffline": "Local engine offline",
+    "sourceLanguage": "Source language",
+    "targetLanguage": "Target language",
+    "swapLanguages": "Swap languages",
+    "copy": "Copy translation",
+    "copied": "Copied",
+    "selectionHint": "Select text in the editor to translate it.",
+    "followHint": "Paragraphs in view are translated here as you scroll.",
+    "translating": "Translating…",
+    "fromSelection": "Translated from the selected text",
+    "truncated": "Only the first {max} characters were translated.",
+    "progress": "{done}/{total} paragraphs translated",
+    "pausePrefetch": "Pause background translation",
+    "resumePrefetch": "Resume background translation",
+    "useGoogleOnce": "Translate with Google this time",
+    "retry": "Retry",
+    "errorEngineUnavailable": "Cannot reach the local engine at {endpoint}.",
+    "errorModelMissing": "Model \"{model}\" is not installed on the local engine.",
+    "errorTimeout": "Translation timed out.",
+    "errorHttp": "Translation failed: {message}",
+    "errorParse": "Unexpected response from the translation engine.",
+    "errorTooLong": "Text is too long to translate (maximum {max} characters)."
   }
 }

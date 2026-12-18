@@ -87,5 +87,15 @@
   "searchIncludeHidden": false,
   "searchNoIgnore": false,
   "searchFollowSymlinks": true,
-  "watcherUsePolling": false
+  "watcherUsePolling": false,
+  "translatePanelVisible": false,
+  "translatePanelWidth": 340,
+  "translateMode": "selection",
+  "translateEngine": "local",
+  "translateSourceLanguage": "auto",
+  "translateTargetLanguage": "vi",
+  "translateLocalEndpoint": "http://127.0.0.1:11434",
+  "translateLocalModel": "hy-mt3-en-vi",
+  "translateLocalConcurrency": 4,
+  "translatePrefetch": true
 }

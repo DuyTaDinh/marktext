@@ -8,6 +8,7 @@ import type { IKeyboardLayoutInfo, IKeyboardMapping } from 'native-keymap'
 import type { TabOptions, SidebarOpenOptions, PageOptions, ExportType, SerializedStat, LineEnding, FileChangeDetail, PandocExportPayload } from './files'
 import type { MenuTemplate, MenuPopupPosition } from './menu'
 import type { PandocCommandInfo } from './pandoc'
+import type { TranslateEngine, TranslateEngineStatus, TranslateRequest, TranslateResult, TranslateStreamChunk } from './translate'
 
 export interface SaveDialogRequest {
   title?: string
@@ -99,6 +100,10 @@ export interface IpcInvokeChannels extends StateIpcInvokeChannels {
   'mt::uploader::upload': { args: [req: unknown]; ret: unknown }
   'mt::win::is-fullscreen': { args: []; ret: boolean }
   'mt::win::is-maximized': { args: []; ret: boolean }
+  'mt::translate::text': { args: [request: TranslateRequest]; ret: TranslateResult }
+  // Resolves once the request is dropped from the queue or its in-flight engine call is aborted.
+  'mt::translate::cancel': { args: [requestId: string]; ret: void }
+  'mt::translate::status': { args: [engine: TranslateEngine]; ret: TranslateEngineStatus }
   // Main derives the BrowserWindow via BrowserWindow.fromWebContents(e.sender);
   // no need to pass windowId. Payload is the editor+project+layout snapshot.
 }
@@ -262,6 +267,8 @@ export interface IpcMainEventChannels extends StateIpcMainEvents {
   'mt::toggle-view-mode-entry': [entry: string]
   'mt::update-file': [payload: { type: 'add' | 'change' | 'unlink'; change: FileChangeDetail }]
   'mt::update-object-tree': [payload: ProjectTreeEvent]
+  // Sent only to the webContents that issued the streaming `mt::translate::text` request.
+  'mt::translate::stream': [chunk: TranslateStreamChunk]
   'mt::user-preference': [partial: unknown]
   'mt::window-active-status': [active: boolean]
   'mt::window-enter-full-screen': []

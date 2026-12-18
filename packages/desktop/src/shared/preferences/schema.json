@@ -536,5 +536,59 @@
     "description": "Watcher--Whether to use polling. Polling may leads to high CPU utilization but is necessary to watch files over a network.--internal",
     "type": "boolean",
     "default": false
+  },
+  "translatePanelVisible": {
+    "description": "Translation--Whether the translation side panel is shown.",
+    "type": "boolean",
+    "default": false
+  },
+  "translatePanelWidth": {
+    "description": "Translation--Preferred width of the translation side panel in CSS pixels.",
+    "type": "number",
+    "minimum": 240,
+    "maximum": 800,
+    "default": 340
+  },
+  "translateMode": {
+    "description": "Translation--Translate the current selection, or the paragraphs in view while scrolling.",
+    "enum": ["selection", "follow"],
+    "default": "selection"
+  },
+  "translateEngine": {
+    "description": "Translation--Engine used for translation. Local keeps text on this computer.",
+    "enum": ["local", "google"],
+    "default": "local"
+  },
+  "translateSourceLanguage": {
+    "description": "Translation--Source language code, or auto to detect it.",
+    "type": "string",
+    "default": "auto"
+  },
+  "translateTargetLanguage": {
+    "description": "Translation--Target language code.",
+    "type": "string",
+    "default": "vi"
+  },
+  "translateLocalEndpoint": {
+    "description": "Translation--Base URL of the local OpenAI-compatible server (Ollama, llama-server, LM Studio).",
+    "type": "string",
+    "default": "http://127.0.0.1:11434"
+  },
+  "translateLocalModel": {
+    "description": "Translation--Model name on the local server.",
+    "type": "string",
+    "default": "hy-mt3-en-vi"
+  },
+  "translateLocalConcurrency": {
+    "description": "Translation--Maximum parallel requests sent to the local server.",
+    "type": "number",
+    "minimum": 1,
+    "maximum": 8,
+    "default": 4
+  },
+  "translatePrefetch": {
+    "description": "Translation--In follow mode, keep translating the rest of the document in the background.",
+    "type": "boolean",
+    "default": true
   }
 }

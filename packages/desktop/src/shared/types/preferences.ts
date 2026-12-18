@@ -170,6 +170,16 @@ export interface UserPreferences extends RecoveryPreferences {
   searchNoIgnore: boolean
   searchFollowSymlinks: boolean
   watcherUsePolling: boolean
+  translatePanelVisible: boolean
+  translatePanelWidth: number
+  translateMode: 'selection' | 'follow'
+  translateEngine: 'local' | 'google'
+  translateSourceLanguage: string
+  translateTargetLanguage: string
+  translateLocalEndpoint: string
+  translateLocalModel: string
+  translateLocalConcurrency: number
+  translatePrefetch: boolean
 }
 
 export const RECOVERY_DEFAULTS: RecoveryPreferences = {

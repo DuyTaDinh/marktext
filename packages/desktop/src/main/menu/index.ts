@@ -7,7 +7,7 @@ import { updateSidebarMenu } from '../menu/actions/edit'
 import { updateFormatMenu } from '../menu/actions/format'
 import { updateSelectionMenus, type SelectionState } from '../menu/actions/paragraph'
 import { onInternalChannel } from '../utils/internalIpc'
-import { viewLayoutChanged } from '../menu/actions/view'
+import { updateTranslatePanelMenu, viewLayoutChanged } from '../menu/actions/view'
 import configureMenu, { configSettingMenu } from '../menu/templates'
 import { setLanguage } from '../i18n.js'
 import type Preference from '../preferences'
@@ -483,6 +483,13 @@ class AppMenu {
       }
       if (prefs.autoSave !== undefined) {
         this.updateAutoSaveMenu(prefs.autoSave)
+      }
+      if (prefs.translatePanelVisible !== undefined) {
+        this.windowMenus.forEach(({ menu, type }) => {
+          if (type === MenuType.EDITOR && menu) {
+            updateTranslatePanelMenu(menu, prefs.translatePanelVisible as boolean)
+          }
+        })
       }
       if (prefs.texMathDollars !== undefined || prefs.githubAlerts !== undefined) {
         this.updateAppMenu()

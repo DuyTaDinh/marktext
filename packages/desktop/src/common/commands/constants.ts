@@ -103,6 +103,7 @@ const COMMANDS = Object.freeze({
   VIEW_OUTLINE_COLLAPSE_ALL: 'view.outline-collapse-all',
   VIEW_OUTLINE_EXPAND_ALL: 'view.outline-expand-all',
   VIEW_TOGGLE_TOC: 'view.toggle-toc',
+  VIEW_TOGGLE_TRANSLATE_PANEL: 'view.toggle-translate-panel',
   VIEW_TYPEWRITER_MODE: 'view.typewriter-mode',
 
   WINDOW_MINIMIZE: 'window.minimize',

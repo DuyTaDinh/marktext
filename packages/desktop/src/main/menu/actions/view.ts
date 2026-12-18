@@ -58,6 +58,14 @@ export const showTableOfContents = (win: Win): void => {
   toggleLayout(win, 'showToc')
 }
 
+export const setTranslatePanelVisible = (visible: boolean): void => {
+  ipcMain.emit('set-user-preference', { translatePanelVisible: visible })
+}
+
+export const updateTranslatePanelMenu = (applicationMenu: Menu, visible: boolean): void => {
+  requireMenuItem(applicationMenu, 'translatePanelMenuItem').checked = visible
+}
+
 export const toggleTypewriterMode = (win: Win): void => {
   toggleTypeMode(win, 'typewriter')
 }
@@ -83,6 +91,10 @@ export const loadViewCommands = (commandManager: CommandManager): void => {
   for (const id of [COMMANDS.VIEW_OUTLINE_COLLAPSE_ALL, COMMANDS.VIEW_OUTLINE_EXPAND_ALL]) {
     commandManager.add(id, (win: Win) => win?.webContents.send('mt::execute-command-by-id', id))
   }
+  // The renderer owns the current panel state, so it runs the toggle itself.
+  commandManager.add(COMMANDS.VIEW_TOGGLE_TRANSLATE_PANEL, (win: Win) =>
+    win?.webContents.send('mt::execute-command-by-id', COMMANDS.VIEW_TOGGLE_TRANSLATE_PANEL)
+  )
   commandManager.add(COMMANDS.VIEW_TYPEWRITER_MODE, toggleTypewriterMode)
 
   commandManager.add(COMMANDS.VIEW_DEV_RELOAD, debugReloadWindow)

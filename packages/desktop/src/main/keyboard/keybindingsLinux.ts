@@ -2,7 +2,7 @@
 // NOTE: Avoid `Ctrl+Alt` and `Alt` shortcuts on Linux because Ubuntu based OSs have reserved system shortcuts (see GH#2370).
 //       Binding shortcuts to these modifiers will result in odd behavior on Ubuntu.
 // NOTE: Don't use `Ctrl+Shift+U` because it's used IBus for unicode support.
-// NOTE: We can't determine the character for a dead key and no translation is provided. E.g. Ctrl+` (=Ctrl+Shift+´) on a
+// NOTE: We can't determine the character for a dead key and no translation is provided. E.g. Ctrl+` (=Ctrl+Shift+Â´) on a
 //       none nodeadkeys german keyboard cannot be interpreted. In general don't bind default shortcuts to characters that
 //       can be produced with ^ or ` on any keyboard. --> ^, `, ", ~, ...
 
@@ -93,6 +93,7 @@ const keybindings: Map<string, string> = new Map([
   ['view.focus-mode', 'Ctrl+Shift+J'],
   ['view.toggle-sidebar', 'Ctrl+J'],
   ['view.toggle-toc', 'Ctrl+K'],
+  ['view.toggle-translate-panel', 'Ctrl+Alt+Shift+T'],
   ['view.toggle-tabbar', 'Ctrl+Shift+B'],
   ['view.toggle-dev-tools', 'Ctrl+Alt+I'],
   ['view.dev-reload', 'Ctrl+F5'],

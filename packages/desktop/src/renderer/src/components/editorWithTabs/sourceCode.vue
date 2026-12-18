@@ -17,6 +17,7 @@ import { useEditorStore } from '@/store/editor'
 import { usePreferencesStore } from '@/store/preferences'
 
 import { registerSourceViewState, documentViewChanged } from '@/services/documentViewState'
+import { registerSourceTranslateView } from '@/util/translateEditorViews'
 import {
   findMarkdownHeadingLine,
   getMarkdownHeadingLines,
@@ -52,6 +53,7 @@ const viewDestroyed = ref(false)
 const tabId = ref<string | null>(null)
 let resizeObserver: ResizeObserver | undefined
 let releaseViewState: (() => void) | undefined
+let releaseTranslateView: (() => void) | undefined
 
 const {
   theme,
@@ -331,6 +333,7 @@ const updateSelectionWordCount = (cm: CodeMirror.Editor) => {
   lastSelectionKey = key
 
   const selectedText = cm.getSelection()
+  editorStore.SET_SELECTED_TEXT(selectedText)
   const hasSelection = selectedText.trim().length > 0
   if (!hasSelection && editorStore.selectionWordCount == null) return
 
@@ -482,6 +485,7 @@ onMounted(() => {
     documentId: () => tabId.value,
     view: { editor: codeMirrorInstance, container }
   })
+  releaseTranslateView = registerSourceTranslateView({ editor: codeMirrorInstance, container })
   codeMirrorInstance.on('cursorActivity', documentViewChanged)
   listenChange(codeMirrorInstance)
   registerSourceView(async () => {
@@ -491,6 +495,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   releaseViewState?.()
+  releaseTranslateView?.()
   editor.value?.off('cursorActivity', documentViewChanged)
   resizeObserver?.disconnect()
   registerSourceView(null)
@@ -511,6 +516,7 @@ onBeforeUnmount(() => {
   bus.off('redo', handleRedo)
   bus.off('image-action', handleImageAction)
   editorStore.SET_SELECTION_WORD_COUNT(null)
+  editorStore.SET_SELECTED_TEXT('')
   lastSelectionKey = ''
   bus.off('scroll-to-header', handleScrollToHeader)
 

@@ -125,7 +125,8 @@
       "toggleTableOfContents": "Pokaż spis treści",
       "reloadImages": "Wczytaj ponownie obrazy",
       "showDeveloperTools": "Pokaż narzędzia deweloperskie",
-      "reloadWindow": "Wczytaj ponownie okno"
+      "reloadWindow": "Wczytaj ponownie okno",
+      "toggleTranslationPanel": "Translation Panel"
     },
     "format": {
       "format": "Format",
@@ -418,7 +419,8 @@
       "files": "Pliki i zapisywanie",
       "markdown": "Markdown",
       "images": "Obrazy i eksport",
-      "keybindings": "Skróty klawiszowe"
+      "keybindings": "Skróty klawiszowe",
+      "translation": "Translation"
     },
     "general": {
       "title": "Ogólne",
@@ -769,6 +771,20 @@
       "checking": "Sprawdzanie…",
       "recheck": "Sprawdź ponownie",
       "failed": "Wykrywanie nie powiodło się. Sprawdź ponownie."
+    },
+    "translation": {
+      "title": "Translation panel",
+      "localEngine": "Local engine",
+      "engine": "Translation engine",
+      "googleNote": "Google sends the text you translate to Google's servers.",
+      "defaultMode": "Default mode",
+      "localEndpoint": "Local server URL",
+      "localModel": "Local model name",
+      "concurrency": "Parallel requests",
+      "concurrencyNote": "How many paragraphs are sent to the local server at once.",
+      "prefetch": "Translate in the background",
+      "prefetchNote": "In follow mode, keep translating the rest of the document while you read.",
+      "setupHelp": "Local setup: install Ollama, then run `ollama create hy-mt3-en-vi -f Modelfile`. Any OpenAI-compatible server (llama-server, LM Studio) works too. The Google engine sends text to Google's servers."
     }
   },
   "about": {
@@ -894,7 +910,8 @@
       "reloadImages": "Wczytaj ponownie obrazy",
       "textDirection": "Kierunek tekstu",
       "actualSize": "Rzeczywisty rozmiar",
-      "devToggleDeveloperTools": "Przełącz narzędzia deweloperskie"
+      "devToggleDeveloperTools": "Przełącz narzędzia deweloperskie",
+      "toggleTranslatePanel": "Toggle Translation Panel"
     },
     "tabs": {
       "cycleForward": "Następna karta",
@@ -1044,5 +1061,39 @@
     "viewImage": "Pokaż obraz",
     "copyLink": "Kopiuj adres linku",
     "resumed": "Tryb edycji jest włączony. Autozapis został wznowiony."
+  },
+  "translatePanel": {
+    "title": "Translation",
+    "close": "Close translation panel",
+    "resize": "Resize translation panel",
+    "modeLabel": "Mode",
+    "modeSelection": "Selection",
+    "modeFollow": "Follow scroll",
+    "engineLabel": "Engine",
+    "engineLocal": "Local",
+    "engineGoogle": "Google",
+    "engineStatusReady": "Local engine ready ({model})",
+    "engineStatusOffline": "Local engine offline",
+    "sourceLanguage": "Source language",
+    "targetLanguage": "Target language",
+    "swapLanguages": "Swap languages",
+    "copy": "Copy translation",
+    "copied": "Copied",
+    "selectionHint": "Select text in the editor to translate it.",
+    "followHint": "Paragraphs in view are translated here as you scroll.",
+    "translating": "Translating…",
+    "fromSelection": "Translated from the selected text",
+    "truncated": "Only the first {max} characters were translated.",
+    "progress": "{done}/{total} paragraphs translated",
+    "pausePrefetch": "Pause background translation",
+    "resumePrefetch": "Resume background translation",
+    "useGoogleOnce": "Translate with Google this time",
+    "retry": "Retry",
+    "errorEngineUnavailable": "Cannot reach the local engine at {endpoint}.",
+    "errorModelMissing": "Model \"{model}\" is not installed on the local engine.",
+    "errorTimeout": "Translation timed out.",
+    "errorHttp": "Translation failed: {message}",
+    "errorParse": "Unexpected response from the translation engine.",
+    "errorTooLong": "Text is too long to translate (maximum {max} characters)."
   }
 }

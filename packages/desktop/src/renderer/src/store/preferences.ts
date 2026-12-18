@@ -116,6 +116,17 @@ export interface PreferencesState {
 
   watcherUsePolling: boolean
 
+  translatePanelVisible: boolean
+  translatePanelWidth: number
+  translateMode: UserPreferences['translateMode']
+  translateEngine: UserPreferences['translateEngine']
+  translateSourceLanguage: string
+  translateTargetLanguage: string
+  translateLocalEndpoint: string
+  translateLocalModel: string
+  translateLocalConcurrency: number
+  translatePrefetch: boolean
+
   typewriter: boolean
   focus: boolean
   sourceCode: boolean
@@ -241,6 +252,17 @@ export const usePreferencesStore = defineStore('preferences', {
     searchFollowSymlinks: true,
 
     watcherUsePolling: false,
+
+    translatePanelVisible: false,
+    translatePanelWidth: 340,
+    translateMode: 'selection',
+    translateEngine: 'local',
+    translateSourceLanguage: 'auto',
+    translateTargetLanguage: 'vi',
+    translateLocalEndpoint: 'http://127.0.0.1:11434',
+    translateLocalModel: 'hy-mt3-en-vi',
+    translateLocalConcurrency: 4,
+    translatePrefetch: true,
 
     // Edit modes of the current window (not part of persistent settings)
     typewriter: false, // typewriter mode

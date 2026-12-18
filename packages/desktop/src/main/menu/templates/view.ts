@@ -2,8 +2,9 @@ import { type BrowserWindow, type MenuItemConstructorOptions } from 'electron'
 import * as actions from '../actions/view'
 import { t } from '../../i18n'
 import type Keybindings from '../../keyboard/shortcutHandler'
+import type Preference from '../../preferences'
 
-export default function(keybindings: Keybindings): MenuItemConstructorOptions {
+export default function(keybindings: Keybindings, preferences?: Preference): MenuItemConstructorOptions {
   const submenu: MenuItemConstructorOptions[] = [
     {
       label: t('menu.view.commandPalette'),
@@ -85,6 +86,16 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       accelerator: keybindings.getAccelerator('view.toggle-toc') ?? undefined,
       click(_, focusedWindow) {
         actions.showTableOfContents(focusedWindow as BrowserWindow | undefined)
+      }
+    },
+    {
+      label: t('menu.view.toggleTranslationPanel'),
+      id: 'translatePanelMenuItem',
+      type: 'checkbox',
+      checked: !!preferences?.getItem('translatePanelVisible'),
+      accelerator: keybindings.getAccelerator('view.toggle-translate-panel') ?? undefined,
+      click(menuItem) {
+        actions.setTranslatePanelVisible(menuItem.checked)
       }
     },
     {

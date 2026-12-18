@@ -396,6 +396,41 @@ export const preferenceDefinitions: Record<string, PreferenceDefinition> = {
     "category": "images",
     "label": "preferences.image.uploader.scriptLocation",
     "fallback": "imageUploader"
+  },
+  "translateEngine": {
+    "category": "translation",
+    "label": "preferences.translation.engine",
+    "notes": "preferences.translation.googleNote"
+  },
+  "translateMode": {
+    "category": "translation",
+    "label": "preferences.translation.defaultMode"
+  },
+  "translateSourceLanguage": {
+    "category": "translation",
+    "label": "translatePanel.sourceLanguage"
+  },
+  "translateTargetLanguage": {
+    "category": "translation",
+    "label": "translatePanel.targetLanguage"
+  },
+  "translateLocalEndpoint": {
+    "category": "translation",
+    "label": "preferences.translation.localEndpoint"
+  },
+  "translateLocalModel": {
+    "category": "translation",
+    "label": "preferences.translation.localModel"
+  },
+  "translateLocalConcurrency": {
+    "category": "translation",
+    "label": "preferences.translation.concurrency",
+    "notes": "preferences.translation.concurrencyNote"
+  },
+  "translatePrefetch": {
+    "category": "translation",
+    "label": "preferences.translation.prefetch",
+    "notes": "preferences.translation.prefetchNote"
   }
 }
 

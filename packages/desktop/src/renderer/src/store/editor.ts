@@ -136,6 +136,8 @@ export interface EditorState {
   // Heading the cursor is inside, for the TOC highlight; null above the first.
   activeHeadingSlug: string | null
   selectionWordCount: FileWordCount | null
+  // Raw text of the active editor's selection, '' when collapsed; feeds the translation panel.
+  selectedText: string
 }
 
 const autoSaveTimers = new Map<string, ReturnType<typeof setTimeout>>()
@@ -159,7 +161,8 @@ export const useEditorStore = defineStore('editor', {
     listToc: [], // Used for equal check and for searching for the correct github-slug to jump to
     toc: [],
     activeHeadingSlug: null,
-    selectionWordCount: null
+    selectionWordCount: null,
+    selectedText: ''
   }),
 
   getters: {
@@ -248,6 +251,10 @@ export const useEditorStore = defineStore('editor', {
 
     SET_SELECTION_WORD_COUNT(wordCount: FileWordCount | null): void {
       this.selectionWordCount = wordCount
+    },
+
+    SET_SELECTED_TEXT(text: string): void {
+      if (this.selectedText !== text) this.selectedText = text
     },
 
     updateTabIdToIndex(): void {
@@ -670,6 +677,7 @@ export const useEditorStore = defineStore('editor', {
         this.currentFile = currentFile
         applyReadOnly(currentFile.readOnly)
         this.selectionWordCount = null
+        this.selectedText = ''
         didUpdateCurrentFile = true
         // Slugs belong to the old document; the next selection-change re-seeds.
         this.activeHeadingSlug = null
@@ -798,6 +806,7 @@ export const useEditorStore = defineStore('editor', {
           this.tabs[index] ?? this.tabs[index - 1] ?? this.tabs[0] ?? null
         this.currentFile = fileState
         this.selectionWordCount = null
+        this.selectedText = ''
         if (fileState && typeof fileState.markdown === 'string') {
           const { id, markdown, cursor, history, pathname, scrollTop, blocks, muyaIndexCursor } =
             fileState

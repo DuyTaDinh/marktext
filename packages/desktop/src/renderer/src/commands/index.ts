@@ -3,6 +3,7 @@ import { delay, isMac } from '@/util'
 import { isUpdatable } from './utils'
 import getCommandDescriptionById from './descriptions'
 import { t } from '../i18n'
+import { usePreferencesStore } from '@/store/preferences'
 
 export { default as FileEncodingCommand } from './fileEncoding'
 export { default as LineEndingCommand } from './lineEnding'
@@ -605,6 +606,16 @@ const commands: CommandDescriptor[] = [
     id: 'view.toggle-tabbar',
     execute: async() => {
       bus.emit('view:toggle-layout-entry', 'showTabBar')
+    }
+  },
+  {
+    id: 'view.toggle-translate-panel',
+    execute: async() => {
+      const preferences = usePreferencesStore()
+      preferences.SET_SINGLE_PREFERENCE({
+        type: 'translatePanelVisible',
+        value: !preferences.translatePanelVisible
+      })
     }
   },
 

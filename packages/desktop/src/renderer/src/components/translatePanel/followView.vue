@@ -1,40 +1,6 @@
 <template>
   <div class="follow-view">
     <div
-      v-if="translatePrefetch && followProgress.total > 0"
-      class="follow-toolbar"
-    >
-      <span class="follow-progress">
-        {{ t('translatePanel.progress', { done: followProgress.done, total: followProgress.total }) }}
-      </span>
-      <icon-tooltip :content="pauseLabel">
-        <button
-          class="plain-button toolbar-icon"
-          type="button"
-          :aria-label="pauseLabel"
-          :aria-pressed="prefetchPaused"
-          @click="translateStore.setPrefetchPaused(!prefetchPaused)"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
-          >
-            <path
-              v-if="prefetchPaused"
-              d="M8 5v14l11-7z"
-            />
-            <path
-              v-else
-              d="M9 5v14M15 5v14"
-            />
-          </svg>
-        </button>
-      </icon-tooltip>
-    </div>
-    <div
       v-if="error"
       class="panel-error follow-error"
       role="alert"
@@ -95,13 +61,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { usePreferencesStore } from '@/store/preferences'
 import { translationMemory, useTranslateStore } from '@/store/translate'
 import { renderedTranslateView, sourceTranslateView } from '@/util/translateEditorViews'
-import IconTooltip from '@/components/iconTooltip/index.vue'
 import { FollowTranslator, type FollowItem } from './followTranslator'
 import { useFailureText } from './useFailureText'
 
@@ -111,7 +76,7 @@ const preferencesStore = usePreferencesStore()
 const translateStore = useTranslateStore()
 const { translateEngine, translateSourceLanguage, translateTargetLanguage, translatePrefetch } =
   storeToRefs(preferencesStore)
-const { followProgress, prefetchPaused, localStatus } = storeToRefs(translateStore)
+const { prefetchPaused, localStatus } = storeToRefs(translateStore)
 
 const translator = new FollowTranslator({
   settings: translateStore.currentSettings,
@@ -122,10 +87,6 @@ const { items, readingId, error, hoverRect, streaming, failed } = translator
 
 const scrollRef = ref<HTMLElement | null>(null)
 const listRef = ref<HTMLElement | null>(null)
-
-const pauseLabel = computed(() =>
-  t(prefetchPaused.value ? 'translatePanel.resumePrefetch' : 'translatePanel.pausePrefetch')
-)
 
 const displayText = (item: FollowItem): string =>
   translationMemory.get(item.key) ?? streaming.get(item.key) ?? item.text
@@ -172,37 +133,6 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   min-height: 0;
-}
-.follow-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-bottom: 1px solid var(--itemBgColor);
-  font-size: 12px;
-  color: var(--sideBarColor);
-}
-.follow-progress {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.toolbar-icon {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
-  color: var(--sideBarIconColor);
-}
-.toolbar-icon:hover {
-  background: var(--sideBarItemHoverBgColor);
-}
-.toolbar-icon svg {
-  width: 14px;
-  height: 14px;
 }
 .follow-error {
   margin: 8px 12px 0;

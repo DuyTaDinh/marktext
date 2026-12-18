@@ -132,6 +132,23 @@ export const useTranslateStore = defineStore('translate', () => {
     if (sequence === statusSequence) localStatus.value = status
   }
 
+  const startingLocalEngine = ref(false)
+
+  const startLocalEngine = async(): Promise<void> => {
+    if (startingLocalEngine.value) return
+    const sequence = ++statusSequence
+    startingLocalEngine.value = true
+    let status: TranslateEngineStatus
+    try {
+      status = await window.electron.ipcRenderer.invoke('mt::translate::start-engine')
+    } catch (error) {
+      status = { engine: 'local', available: false, message: error instanceof Error ? error.message : String(error) }
+    } finally {
+      startingLocalEngine.value = false
+    }
+    if (sequence === statusSequence) localStatus.value = status
+  }
+
   const cancelSelection = (): void => {
     if (selection.requestId) cancelTranslation(selection.requestId)
     selection.requestId = null
@@ -208,6 +225,8 @@ export const useTranslateStore = defineStore('translate', () => {
     prefetchPaused,
     currentSettings,
     refreshLocalStatus,
+    startingLocalEngine,
+    startLocalEngine,
     translateSelection,
     cancelSelection,
     isSelectionCurrent,

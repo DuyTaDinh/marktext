@@ -280,7 +280,7 @@ describe('translate service: status', () => {
     settings = { ...settings, endpoint: 'http://localhost:8080/v1' }
     const fetchImpl = vi.fn<TranslateFetch>(async() => Response.json({ data: [{ id: 'hy-mt3-en-vi' }] }))
     expect(await makeService(fetchImpl).status('local')).toEqual({
-      engine: 'local', available: true, models: ['hy-mt3-en-vi'], modelReady: true
+      engine: 'local', available: true, models: ['hy-mt3-en-vi'], modelReady: true, canStart: false
     })
     expect(fetchImpl.mock.calls[0][0]).toBe('http://localhost:8080/v1/models')
   })

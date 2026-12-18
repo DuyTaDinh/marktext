@@ -3,6 +3,8 @@ import { app, ipcMain, net, type WebContents } from 'electron'
 import log from 'electron-log'
 import { preferenceDefaults } from '../../preferences/preferenceFile'
 import { TranslationCache } from './cache'
+import { localServerRoot } from './local'
+import { findOllamaExecutable, isLocalServer, spawnOllamaServe } from './ollamaLauncher'
 import { createTranslateService, type TranslateSettings } from './service'
 
 const CACHE_FILE_NAME = 'translation-cache.json'
@@ -43,7 +45,14 @@ export const registerTranslateHandlers = (): void => {
   const service = createTranslateService({
     fetch: (url, init) => net.fetch(url, init),
     settings: readTranslateSettings,
-    cache
+    cache,
+    localLauncher: {
+      canLaunch: (endpoint) => {
+        const root = localServerRoot(endpoint)
+        return root !== null && isLocalServer(root) && findOllamaExecutable() !== null
+      },
+      launch: spawnOllamaServe
+    }
   })
   const watchedSenders = new WeakSet<WebContents>()
 
@@ -60,5 +69,6 @@ export const registerTranslateHandlers = (): void => {
     if (typeof requestId === 'string') service.cancel(requestId)
   })
   ipcMain.handle('mt::translate::status', (_event, engine: unknown) => service.status(engine))
+  ipcMain.handle('mt::translate::start-engine', () => service.startLocalEngine())
   app.on('will-quit', () => cache.flushSync())
 }

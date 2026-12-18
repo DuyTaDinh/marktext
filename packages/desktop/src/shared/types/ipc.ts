@@ -104,6 +104,7 @@ export interface IpcInvokeChannels extends StateIpcInvokeChannels {
   // Resolves once the request is dropped from the queue or its in-flight engine call is aborted.
   'mt::translate::cancel': { args: [requestId: string]; ret: void }
   'mt::translate::status': { args: [engine: TranslateEngine]; ret: TranslateEngineStatus }
+  'mt::translate::start-engine': { args: []; ret: TranslateEngineStatus }
   // Main derives the BrowserWindow via BrowserWindow.fromWebContents(e.sender);
   // no need to pass windowId. Payload is the editor+project+layout snapshot.
 }

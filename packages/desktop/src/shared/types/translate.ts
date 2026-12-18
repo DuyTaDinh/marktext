@@ -79,6 +79,8 @@ export interface TranslateEngineStatus {
   models?: string[]
   /** Local engine: whether the configured `translateLocalModel` is among `models`. */
   modelReady?: boolean
+  /** Local engine: not running, but installed on this computer and startable from the panel. */
+  canStart?: boolean
   message?: string
 }
 

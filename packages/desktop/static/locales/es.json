@@ -1074,6 +1074,8 @@
     "engineGoogle": "Google",
     "engineStatusReady": "Local engine ready ({model})",
     "engineStatusOffline": "Local engine offline",
+    "startEngine": "Iniciar Ollama",
+    "startingEngine": "Iniciando Ollama…",
     "sourceLanguage": "Source language",
     "targetLanguage": "Target language",
     "swapLanguages": "Swap languages",

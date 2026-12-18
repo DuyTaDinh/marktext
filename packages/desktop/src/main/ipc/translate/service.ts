@@ -19,6 +19,10 @@ const GOOGLE_CONCURRENCY = 2
 const STREAM_INTERVAL_MS = 50
 // Status checks run on every panel open; one warm-up a minute is enough to keep the model loaded.
 const WARM_UP_INTERVAL_MS = 60_000
+const LAUNCH_POLL_MS = 500
+const LAUNCH_WAIT_MS = 20_000
+// After an automatic start fails, the panel's status retries must not respawn the server each time.
+const AUTO_LAUNCH_COOLDOWN_MS = 120_000
 
 export interface TranslateSettings {
   /** `translateLocalEndpoint`. */
@@ -40,6 +44,15 @@ export interface TranslateServiceDeps {
   /** Read once per request (concurrency: before every queue start), so preference changes apply without a restart. */
   settings: () => TranslateSettings
   cache: TranslationCache
+  /** Starts the local server when it is installed but not running; omitted in tests that need no launcher. */
+  localLauncher?: LocalLauncher
+}
+
+export interface LocalLauncher {
+  /** Whether a server at `endpoint` is one this computer can start. */
+  canLaunch(endpoint: string): boolean
+  /** Resolves false when the server could not be started. */
+  launch(): Promise<boolean>
 }
 
 export interface TranslateService {
@@ -50,6 +63,8 @@ export interface TranslateService {
   /** Cancels every unfinished request that `sender` issued. */
   cancelFrom(sender: StreamTarget): void
   status(engine: unknown): Promise<TranslateEngineStatus>
+  /** Starts the local server on request, ignoring the automatic-start cooldown. */
+  startLocalEngine(): Promise<TranslateEngineStatus>
 }
 
 type RequestCheck = { ok: true; request: TranslateRequest } | { ok: false; result: TranslateResult }
@@ -287,18 +302,66 @@ export const createTranslateService = (deps: TranslateServiceDeps): TranslateSer
     for (const requestId of requestIds) cancel(requestId)
   }
 
-  const status = async(engine: unknown): Promise<TranslateEngineStatus> => {
-    if (engine === 'google') return { engine: 'google', available: true }
-    if (engine !== 'local') return { engine: 'local', available: false, message: 'Unknown translation engine' }
-    const { endpoint, model } = deps.settings()
-    const localStatus = await fetchLocalStatus(endpoint, model, deps.fetch)
+  let launching: Promise<TranslateEngineStatus> | null = null
+  let lastAutoLaunchFailedAt = 0
+
+  const canLaunch = (endpoint: string): boolean => deps.localLauncher?.canLaunch(endpoint) === true
+
+  const warmUp = (localStatus: TranslateEngineStatus, endpoint: string, model: string): void => {
     const now = Date.now()
     if (localStatus.available && localStatus.modelReady && now - lastWarmUpAt > WARM_UP_INTERVAL_MS) {
       lastWarmUpAt = now
       void warmUpLocalModel(endpoint, model, deps.fetch)
     }
-    return localStatus
   }
 
-  return { translate, cancel, cancelFrom, status }
+  /** Starts the server and waits until it answers; concurrent callers share one start. */
+  const launchAndWait = (): Promise<TranslateEngineStatus> => {
+    launching ??= (async() => {
+      const { endpoint, model } = deps.settings()
+      const spawned = await deps.localLauncher?.launch() ?? false
+      let localStatus = await fetchLocalStatus(endpoint, model, deps.fetch)
+      const deadline = Date.now() + LAUNCH_WAIT_MS
+      while (spawned && !localStatus.available && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, LAUNCH_POLL_MS))
+        localStatus = await fetchLocalStatus(endpoint, model, deps.fetch)
+      }
+      if (!localStatus.available) lastAutoLaunchFailedAt = Date.now()
+      warmUp(localStatus, endpoint, model)
+      return { ...localStatus, canStart: !localStatus.available && canLaunch(endpoint) }
+    })().finally(() => {
+      launching = null
+    })
+    return launching
+  }
+
+  const status = async(engine: unknown): Promise<TranslateEngineStatus> => {
+    if (engine === 'google') return { engine: 'google', available: true }
+    if (engine !== 'local') return { engine: 'local', available: false, message: 'Unknown translation engine' }
+    const { endpoint, model } = deps.settings()
+    const localStatus = await fetchLocalStatus(endpoint, model, deps.fetch)
+    const startable = !localStatus.available && canLaunch(endpoint)
+    if (startable && Date.now() - lastAutoLaunchFailedAt > AUTO_LAUNCH_COOLDOWN_MS) return launchAndWait()
+    warmUp(localStatus, endpoint, model)
+    return { ...localStatus, canStart: startable }
+  }
+
+  const startLocalEngine = async(): Promise<TranslateEngineStatus> => {
+    const { endpoint, model } = deps.settings()
+    if (!canLaunch(endpoint)) return fetchLocalStatus(endpoint, model, deps.fetch)
+    return launchAndWait()
+  }
+
+  /** A local request that found no server starts it once and retries. */
+  const translateWithLaunch = async(input: unknown, sender?: StreamTarget): Promise<TranslateResult> => {
+    const result = await translate(input, sender)
+    const isLocal = (input as Partial<TranslateRequest> | null)?.engine === 'local'
+    if (result.ok || result.error !== 'engine-unavailable' || !isLocal || !canLaunch(deps.settings().endpoint)) {
+      return result
+    }
+    const started = await launchAndWait()
+    return started.available ? translate(input, sender) : result
+  }
+
+  return { translate: translateWithLaunch, cancel, cancelFrom, status, startLocalEngine }
 }
